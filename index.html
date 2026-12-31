@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Precious Jessica ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: #fff8ff;
+  font-family: Montserrat, sans-serif;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% 15%, #58316d, transparent 45%),
+    radial-gradient(circle at 90% 75%, #42245f, transparent 45%),
+    linear-gradient(145deg, #10091c, #241331, #160d28);
+}
+
+#petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  color: #f4b8df;
+  animation: fall linear forwards;
+  opacity: .7;
+  filter: drop-shadow(0 0 7px #f1a9d0);
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-5vh) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: .8; }
+  100% {
+    transform: translate(60px,110vh) rotate(420deg);
+    opacity: 0;
+  }
+}
+
+.glow {
+  position: fixed;
+  width: 180px;
+  height: 180px;
+  background: #d29aff;
+  filter: blur(100px);
+  opacity: .2;
+  pointer-events: none;
+}
+
+.one { top: 5%; left: -80px; }
+.two { bottom: 5%; right: -80px; }
+
+.page {
+  display: none;
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 45px 20px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: appear 1s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  margin: auto;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: #f7c5e7;
+  text-shadow: 0 0 20px #e7a9ff66;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #f1b4dc;
+  margin-bottom: 25px;
+  line-height: 1.8;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: clamp(42px, 11vw, 62px);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(34px, 9vw, 48px);
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+h3 {
+  color: #f8c9e7;
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 17px;
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 1.85;
+  color: #f1e2f3;
+  margin-bottom: 18px;
+}
+
+.frame {
+  width: 100%;
+  padding: 35px 23px;
+  border: 1px solid #d8b5e66b;
+  border-radius: 24px;
+  background: #ffffff0b;
+  box-shadow: 0 15px 65px #08031266;
+  backdrop-filter: blur(12px);
+}
+
+.heart {
+  font-size: 30px;
+  display: inline-block;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.divider {
+  margin: 25px 0;
+  color: #efb6df;
+  letter-spacing: 8px;
+}
+
+.navigation {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn {
+  width: 100%;
+  max-width: 310px;
+  padding: 16px;
+  border: 1px solid #e9b9e7;
+  border-radius: 50px;
+  color: white;
+  background: linear-gradient(110deg,#8753a5,#c16b9e);
+  font-family: Montserrat,sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 5px 25px #bd78c933;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px #d58fdb66;
+}
+
+.btn:active {
+  transform: scale(.97);
+}
+
+.date {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #e8aedd;
+  margin-top: 25px;
+}
+
+.letter {
+  text-align: left;
+  font-size: 19px;
+}
+
+.signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 37px;
+  color: #f4bce5;
+  margin-top: 20px;
+}
+
+.highlight {
+  color: #f5bce4;
+  font-style: italic;
+}
+
+.promise {
+  padding: 14px 0;
+  border-bottom: 1px solid #e4b8e82c;
+  font-size: 18px;
+  text-align: left;
+  line-height: 1.7;
+}
+
+.final-heart {
+  font-size: 55px;
+  margin: 20px;
+  animation: heartbeat 2s infinite;
+}
+
+.final-signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 45px;
+  color: #f3b9e2;
+  line-height: 1.5;
+  margin-top: 25px;
+}
+
+footer {
+  margin-top: 30px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #d8b6e4;
+  line-height: 2;
+}
+
+@media(max-width:360px) {
+  .page { padding: 30px 14px; }
+  .frame { padding: 28px 17px; }
+  p { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div id="petals"></div>
+
+<audio id="loveSong" src="music.mp3" loop></audio>
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+<div class="container">
+
+<div class="eyebrow">A LITTLE PIECE OF MY HEART · 2026</div>
+
+<div class="frame">
+
+<div class="script" style="font-size:34px">
+To my precious wife
+</div>
+
+<h1>Jessica,<br>My Forever Love</h1>
+
+<div class="heart">♡</div>
+
+<p style="text-align:center;font-style:italic">
+A love letter to my precious wife<br>
+as we conclude our beautiful 2026.
+</p>
+
+<div class="divider">✧ ♡ ✧</div>
+
+<p class="letter">
+My dearest Jessica,
+
+<br><br>
+
+As this year slowly comes to an end, I find myself
+looking back at everything God has blessed me with.
+And among all those blessings, there is one that
+shines brighter than everything else — YOU.
+
+<br><br>
+
+This was the year our lives became one under God.
+The year I got to call you my wife, not just in my
+dreams, but in the most beautiful reality I could
+ever have imagined.
+
+<br><br>
+
+On the 25th of May, 2026, I didn't just marry the
+woman I love. I began a lifetime of loving, choosing,
+protecting, appreciating and growing alongside my
+best friend.
+
+<br><br>
+
+If I could relive this year a thousand times,
+I would still find my way to you.
+Every single time.
+
+</p>
+
+<div class="signature">Forever yours ♡</div>
+
+</div>
+
+<div class="date">25 · MAY · 2026</div>
+
+<div class="navigation">
+<button class="btn" onclick="goToPage(2)">
+OPEN MY HEART TO YOU ♡
+</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+<div class="container">
+
+<div class="eyebrow">CHAPTER ONE · OUR BEGINNING</div>
+
+<h2>And Then There Was Us...</h2>
+
+<div class="frame">
+
+<h3>25th May 2026 ♡</h3>
+
+<p>
+Jessica, there are dates that become more than
+just numbers on a calendar. They become memories
+that your heart holds onto forever.
+</p>
+
+<p>
+And the 25th of May will always be one of those
+dates for me.
+</p>
+
+<p>
+It was the day we stood before God and made a
+promise that was so much bigger than a ceremony,
+so much deeper than beautiful words.
+</p>
+
+<p class="highlight">
+Two lives. Two hearts. One marriage.
+One beautiful journey under the grace of God.
+</p>
+
+<p>
+I am so grateful that I get to experience this
+lifetime with you. I don't take the privilege
+of being your husband lightly, sweetheart.
+</p>
+
+<p>
+You are my answered prayer, my favourite person
+and my greatest blessing.
+</p>
+
+</div>
+
+<div class="navigation">
+<button class="btn" onclick="goToPage(3)">
+NEXT · WHAT YOU MEAN TO ME ♡
+</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+<div class="container">
+
+<div class="eyebrow">CHAPTER TWO · MY GREATEST BLESSING</div>
+
+<h2>Thank You For Being You</h2>
+
+<div class="frame">
+
+<p>My beautiful Jessica,</p>
+
+<p>
+Thank you for being the person I get to come
+home to. Thank you for your love, your presence,
+your patience, your smile and all the little
+things that make you wonderfully YOU.
+</p>
+
+<p>
+Thank you for making ordinary moments feel
+special. For giving me reasons to smile.
+For being part of my days and making tomorrow
+something I look forward to.
+</p>
+
+<p>
+I pray that I never become so familiar with
+your presence that I forget how precious it is.
+</p>
+
+<p class="highlight">
+I pray I never stop noticing the little things,
+never stop appreciating your heart, and never
+stop thanking God for the gift of you.
+</p>
+
+<p>
+You are not simply someone I love.
+You are someone I am endlessly grateful for.
+</p>
+
+<div class="divider">♡ ✧ ♡</div>
+
+<h3>My favourite blessing is you.</h3>
+
+</div>
+
+<div class="navigation">
+<button class="btn" onclick="goToPage(4)">
+NEXT · MY PROMISE TO LOVE YOU ♡
+</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+<div class="container">
+
+<div class="eyebrow">CHAPTER THREE · ONE UNDER GOD</div>
+
+<h2>Our Little Forever</h2>
+
+<div class="frame">
+
+<p>
+Marriage is not simply about having someone
+beside you when everything is beautiful.
+</p>
+
+<p>
+It is about choosing each other through every
+season. Through the sunny days and the rainy
+ones. Through laughter, growth, challenges,
+surprises and everything life brings our way.
+</p>
+
+<p>
+I know we are still at the beginning of our
+story. We have so much to learn, so much to
+experience, so many memories to create and
+so many prayers to pray together.
+</p>
+
+<p class="highlight">
+And I wouldn't want to build this life
+with anybody other than you.
+</p>
+
+<p>
+May God always remain at the centre of our
+marriage. May He give us wisdom when we need
+it, patience when things get difficult, and
+hearts that never forget why we chose each other.
+</p>
+
+<p>
+I don't need a perfect life, Jessica.
+I just want a beautiful life with you.
+</p>
+
+</div>
+
+<div class="navigation">
+<button class="btn" onclick="goToPage(5)">
+NEXT · OUR BEAUTIFUL TOMORROW ✧
+</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- PAGE 5 -->
+
+<section class="page" id="page5">
+<div class="container">
+
+<div class="eyebrow">CHAPTER FOUR · A NEW YEAR AWAITS</div>
+
+<h2>To More Years Of Us</h2>
+
+<div class="frame">
+
+<p>
+My love, as we prepare to welcome 2027,
+I cannot help but feel excited about all
+the beautiful things still waiting for us.
+</p>
+
+<p>
+Another year of waking up knowing that I
+have you. Another year of learning each other,
+laughing together, making memories, dreaming
+bigger and building our little world.
+</p>
+
+<p>
+I look forward to the spontaneous moments,
+the conversations that last forever, the
+silly laughter, the quiet evenings and all
+those memories we haven't even made yet.
+</p>
+
+<p class="highlight">
+2026 gave me the blessing of becoming your
+husband. 2027 gives me another 365 opportunities
+to love you as one.
+</p>
+
+<p>
+And sweetheart, I intend to make every one
+of them count.
+</p>
+
+</div>
+
+<div class="navigation">
+<button class="btn" onclick="goToPage(6)">
+OUR PROMISES FOR 2027 ♡
+</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- PAGE 6 -->
+
+<section class="page" id="page6">
+<div class="container">
+
+<div class="eyebrow">OUR NEXT CHAPTER · 2027</div>
+
+<h2>Our Promises For 2027</h2>
+
+<div class="frame">
+
+<p style="text-align:center">
+My Jessica, these are promises I want to carry
+into our new year and every year after.
+</p>
+
+<div class="promise">
+♡ I promise to keep choosing you, even on the
+ordinary days.
+</div>
+
+<div class="promise">
+♡ I promise to listen to you, understand you
+and make you feel heard.
+</div>
+
+<div class="promise">
+♡ I promise to protect the love we share and
+never take our marriage for granted.
+</div>
+
+<div class="promise">
+♡ I promise to grow with you, not against you.
+</div>
+
+<div class="promise">
+♡ I promise to pray with you and keep God
+at the centre of our home.
+</div>
+
+<div class="promise">
+♡ I promise to celebrate your victories,
+encourage your dreams and stand beside you.
+</div>
+
+<div class="promise">
+♡ I promise to keep making you laugh,
+keep holding your hand and keep finding
+new ways to show you that you are loved.
+</div>
+
+<div class="promise">
+♡ I promise that even when life isn't easy,
+I will remember that we are on the same team.
+</div>
+
+<div class="divider">✧ ♡ ✧</div>
+
+<h3>Here's to forever, my love.</h3>
+
+</div>
+
+<div class="navigation">
+<button class="btn" onclick="goToPage(7)">
+ONE LAST THING, MY LOVE... ♡
+</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- PAGE 7: THE FOREVER ENDING -->
+
+<section class="page" id="page7">
+<div class="container">
+
+<div class="eyebrow">THE LAST PAGE · AN ENDLESS LOVE</div>
+
+<div class="frame">
+
+<div class="script" style="font-size:34px">
+My darling Jessica...
+</div>
+
+<div class="final-heart">♡</div>
+
+<h2>This Is Only<br>The Beginning.</h2>
+
+<p class="final-message">
+If there is one thing I want you to carry
+from this little love letter, it is this:
+
+<br><br>
+
+I am so incredibly thankful that God wrote
+you into my story.
+
+<br><br>
+
+Thank you for being my wife.
+Thank you for being my love.
+Thank you for being my person.
+
+<br><br>
+
+May our home be filled with love,
+our hearts with gratitude, our marriage
+with grace, and our future with God's
+beautiful plans.
+
+<br><br>
+
+No matter how many years pass, I hope
+you always remember that there is a man
+who feels incredibly lucky to call you his wife.
+
+<br><br>
+
+And that man will always be me.
+</p>
+
+<div class="divider">♡ ✧ ♡</div>
+
+<div class="final-signature">
+Forever and always,<br>
+Your loving husband.
+</div>
+
+<p style="text-align:center;margin-top:25px">
+I love you, Jessica. More than words
+could ever hold. ❤️
+</p>
+
+</div>
+
+<footer>
+WRITTEN WITH LOVE · 2026 → FOREVER
+<br><br>
+25 MAY 2026 — THE DAY OUR FOREVER BEGAN
+</footer>
+
+</div>
+</section>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+let musicStarted = false;
+
+function goToPage(number) {
+
+  if (number < 1 || number > 7) return;
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  const nextPage = document.getElementById('page' + number);
+
+  nextPage.classList.add('active');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+  // Start music upon entering the second page.
+
+  if (number >= 2 && !musicStarted) {
+
+    const song = document.getElementById('loveSong');
+
+    song.volume = 0.55;
+
+    song.play().then(() => {
+      musicStarted = true;
+    }).catch(() => {
+      musicStarted = false;
+    });
+
+  }
+}
+
+
+// FLOATING FLOWERS
+
+const petalContainer = document.getElementById('petals');
+
+const flowers = ['✿', '❀', '✧', '♡', '❋', '✾'];
+
+function createPetal() {
+
+  const petal = document.createElement('span');
+
+  petal.className = 'petal';
+
+  petal.textContent =
+    flowers[Math.floor(Math.random() * flowers.length)];
+
+  petal.style.left = Math.random() * 100 + 'vw';
+
+  petal.style.fontSize =
+    (10 + Math.random() * 14) + 'px';
+
+  petal.style.animationDuration =
+    (9 + Math.random() * 12) + 's';
+
+  petalContainer.appendChild(petal);
+
+  setTimeout(() => {
+    petal.remove();
+  }, 25000);
+
+}
+
+for (let i = 0; i < 17; i++) {
+  setTimeout(createPetal, i * 350);
+}
+
+setInterval(createPetal, 850);
+
+</script>
+
+</body>
+</html>
